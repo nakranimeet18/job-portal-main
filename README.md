@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 💼 Job Portal App
 
 A modern, full-stack Job Portal built with the powerful **MERN stack** — enabling both job seekers (students) and recruiters to connect seamlessly. With a clean, animated, and responsive UI, this platform allows users to explore opportunities, post jobs, and manage applications with ease.
@@ -147,3 +148,7 @@ npm start
 ## 🙌 Contributions
 **Feel free to fork the repo, submit issues, or open a pull request.**
 **Suggestions and contributions are always welcome!**
+=======
+# job-portal-main
+Job Apply Portal  A full-stack job application portal developed using HTML, CSS, React.js, Node.js, and MongoDB. The platform allows users to register, browse jobs, and apply online, while admins can manage job listings and applications through an interactive dashboard.
+>>>>>>> 8e14da1ce77aeff5646aa4ff40cf411edcc19550
