@@ -1,7 +1,13 @@
-<<<<<<< HEAD
 # 💼 Job Portal App
 
-A modern, full-stack Job Portal built with the powerful **MERN stack** — enabling both job seekers (students) and recruiters to connect seamlessly. With a clean, animated, and responsive UI, this platform allows users to explore opportunities, post jobs, and manage applications with ease.
+A modern, full-stack Job Portal built with the **MERN stack** — enabling both job seekers (students) and recruiters to connect seamlessly. With a clean, animated, and responsive UI, this platform allows users to explore opportunities, post jobs, and manage applications with ease.
+
+## 🚀 Live Demo
+
+- **Frontend:** [https://meet-jobportal.netlify.app](https://meet-jobportal.netlify.app)
+- **Backend API:** [https://job-portal-main-7ywc.onrender.com](https://job-portal-main-7ywc.onrender.com)
+
+> Note: The backend is hosted on Render's free tier, so it may take up to 50 seconds to respond on the first request after inactivity.
 
 ---
 
@@ -31,7 +37,6 @@ A modern, full-stack Job Portal built with the powerful **MERN stack** — enabl
 The UI is built with **Tailwind CSS** and enhanced with **shadcn/ui** components for consistency and accessibility. Smooth animations and transitions are added using **Framer Motion**, delivering a modern and engaging user experience.
 
 - Responsive layout for mobile, tablet, and desktop
-- Dark/light mode support (optional if implemented)
 - Animated modals, buttons, and transitions
 - Accessible and consistent component design
 
@@ -41,114 +46,135 @@ The UI is built with **Tailwind CSS** and enhanced with **shadcn/ui** components
 
 ### 🧑‍💻 Frontend
 - **React.js** – Component-based architecture
+- **Vite** – Fast build tool and dev server
 - **Tailwind CSS** – Utility-first CSS for clean, responsive UI
 - **shadcn/ui** – Beautiful, headless UI components
 - **Framer Motion** – Animations and motion effects
 - **React Router** – Client-side routing
+- **Redux Toolkit** – State management
 - **Axios** – API communication
 
 ### 🖥️ Backend
 - **Node.js** – Server-side JavaScript runtime
 - **Express.js** – Web framework for APIs
-- **MongoDB** – NoSQL database for storing user/job data
+- **MongoDB (Atlas)** – NoSQL database for storing user/job data
 - **Mongoose** – MongoDB object modeling for Node.js
 - **JWT (JSON Web Token)** – Authentication and authorization
+- **Cloudinary** – Image and file uploads
+
+### ☁️ Deployment
+- **Frontend:** Netlify
+- **Backend:** Render
+- **Database:** MongoDB Atlas
 
 ---
 
 ## 📁 Project Structure
 
-### job-portal/ ├── client/ # React + Tailwind frontend │ ├── components/ │ ├── pages/ │ └── ... ├── server/ # Express backend API │ ├── routes/ │ ├── controllers/ │ └── models/ └── README.md
-
----
-
+```
+job-portal-main/
+├── Client/          # React + Vite + Tailwind frontend
+│   ├── src/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── utils/
+│   └── public/
+├── Server/          # Express backend API
+│   ├── routes/
+│   ├── controllers/
+│   ├── models/
+│   ├── middlewares/
+│   └── utils/
+└── README.md
+```
 
 ---
 
 ## 🔒 Authentication Flow
 
-- **Users register/login with their email and password**
-
-- **JWT tokens are issued and stored securely**
-
-- **Access is restricted based on user roles (student/recruiter)**
-
-- **Protected routes for job posting, applications, and dashboards**
+- Users register/login with their email and password
+- JWT tokens are issued and stored securely
+- Access is restricted based on user roles (student/recruiter)
+- Protected routes for job posting, applications, and dashboards
 
 ---
 
-## ⚙️ Getting Started
+## ⚙️ Getting Started (Local Development)
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shubham79a/job-portal.git
-cd job-portal
+git clone https://github.com/nakranimeet18/job-portal-main.git
+cd job-portal-main
 ```
 
-### 2. Setup Environment Variables
-Create a .env file inside the server/ directory with:
+### 2. Setup Backend Environment Variables
 
-```bash
-MONGODB_URI = ""
-PORT = 8000
-SECRET_KEY = ""
+Create a `.env` file inside the `Server/` directory with:
 
-CLOUDINARY_API_KEY = ""
-CLOUDINARY_SECRET_KEY = ""
-CLOUDINARY_NAME = ""
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+PORT=3000
+SECRET_KEY=your_jwt_secret
 
-NODE_ENV === ""
+CLOUDINARY_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_SECRET_KEY=your_cloudinary_api_secret
+
+FRONTEND_URL=http://localhost:5173
 ```
 
-### 3. Install Dependencies
+### 3. Setup Frontend Environment Variables
+
+Create a `.env` file inside the `Client/` directory with:
+
+```env
+VITE_BACKEND_URL=http://localhost:3000
+```
+
+### 4. Install Dependencies
 
 ```bash
-# Install frontend packages
-cd client
-npm install
-
 # Install backend packages
-cd ../server
+cd Server
+npm install
+
+# Install frontend packages
+cd ../Client
 npm install
 ```
 
-### 4. Run the Application
+### 5. Run the Application
 
 ```bash
 # Start backend server
-cd server
+cd Server
 npm run dev
 
-# Start frontend dev server
-cd ../client
-npm start
+# In a separate terminal, start frontend dev server
+cd Client
+npm run dev
 ```
 
 ### Open in browser:
-- **Frontend → http://localhost:5137**
-- **Backend → http://localhost:5000**
+- **Frontend →** http://localhost:5173
+- **Backend →** http://localhost:3000
 
 ---
-
 
 ## 📜 License
-- **This project is open-source and licensed under the MIT License.**
+
+This project is open-source and licensed under the MIT License.
 
 ---
-
 
 ## 👨‍💻 Author
-- **Made with 💙 by meet**
-- **🔗 Connect on [LinkedIn]
+
+Made with 💙 by **Meet Nakrani**
+🔗 Connect on [LinkedIn](https://www.linkedin.com/in/meet-nakrani-202092407)
 
 ---
 
-
 ## 🙌 Contributions
-**Feel free to fork the repo, submit issues, or open a pull request.**
-**Suggestions and contributions are always welcome!**
-=======
-# job-portal-main
-Job Apply Portal  A full-stack job application portal developed using HTML, CSS, React.js, Node.js, and MongoDB. The platform allows users to register, browse jobs, and apply online, while admins can manage job listings and applications through an interactive dashboard.
->>>>>>> 8e14da1ce77aeff5646aa4ff40cf411edcc19550
+
+Feel free to fork the repo, submit issues, or open a pull request. Suggestions and contributions are always welcome!
