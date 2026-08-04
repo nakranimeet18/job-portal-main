@@ -9,6 +9,24 @@ A modern, full-stack Job Portal built with the **MERN stack** — enabling both 
 
 > Note: The backend is hosted on Render's free tier, so it may take up to 50 seconds to respond on the first request after inactivity.
 
+## 🔑 Default Test Accounts
+
+Pre-seeded accounts are available for quick testing on the live demo:
+
+| Role | Email | Password |
+|---|---|---|
+| Recruiter (admin) | `admin@jobportal.com` | `Admin@123` |
+| Student | `student@jobportal.com` | `Student@123` |
+
+These are created via `Server/seed.js`. To (re)seed them on a fresh database, run from your local machine (with `MONGODB_URI` set in `Server/.env`):
+
+```bash
+cd Server
+node seed.js
+```
+
+The script skips any account that already exists, so it's safe to run more than once.
+
 ---
 
 ## ✨ Features
@@ -79,12 +97,14 @@ job-portal-main/
 │   │   ├── hooks/
 │   │   └── utils/
 │   └── public/
+│       └── _redirects   # Netlify SPA routing fix
 ├── Server/          # Express backend API
 │   ├── routes/
 │   ├── controllers/
 │   ├── models/
 │   ├── middlewares/
-│   └── utils/
+│   ├── utils/
+│   └── seed.js      # Seeds default test accounts
 └── README.md
 ```
 
@@ -159,6 +179,17 @@ npm run dev
 ### Open in browser:
 - **Frontend →** http://localhost:5173
 - **Backend →** http://localhost:3000
+
+---
+
+## ☁️ Deployment Notes
+
+If you're forking/redeploying this project yourself:
+
+- **MongoDB Atlas → Network Access:** add `0.0.0.0/0` to the IP Access List so Render (or any host with dynamic IPs) can connect. Without this, you'll see `MongooseError: Operation buffering timed out` in the backend logs.
+- **Render (backend):** set Root Directory to `Server`, Build Command to `npm install`, Start Command to `node index.js`.
+- **Netlify (frontend):** set Base directory to `Client`, Build command to `npm run build`, Publish directory to `Client/dist`. Make sure `Client/public/_redirects` exists (contains `/* /index.html 200`) so client-side routes don't 404 on refresh.
+- Update `FRONTEND_URL` (backend env var) and `VITE_BACKEND_URL` (frontend env var) to point to each other's live URLs after both are deployed.
 
 ---
 
